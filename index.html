@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFunk Auto | Sửa Chữa & Nâng Cấp Ô Tô Chuyên Nghiệp</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat cho chữ 3D khối -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Nền tối sâu thẳm với ánh sáng xanh thép mờ giống trên màn hình mẫu */
+        .hero-obsidian-bg {
+            background-color: #03060a;
+            background-image: 
+                radial-gradient(circle at 22% 45%, rgba(28, 52, 78, 0.42) 0%, rgba(3, 6, 10, 0) 52%),
+                radial-gradient(circle at 78% 55%, rgba(22, 42, 64, 0.35) 0%, rgba(3, 6, 10, 0) 55%),
+                linear-gradient(180deg, #020408 0%, #070d14 50%, #020408 100%);
+        }
+
+        /* Hiệu ứng chữ 3D WELCOME kim loại bạc trắng xếp lớp có bóng đổ sâu */
+        .welcome-3d-wrapper {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            line-height: 0.9;
+            perspective: 900px;
+        }
+
+        .welcome-letter {
+            display: inline-block;
+            background: linear-gradient(175deg, #ffffff 0%, #e2e8f0 42%, #94a3b8 78%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(-8px 6px 10px rgba(0, 0, 0, 0.95));
+        }
+
+        /* Xếp chồng nhẹ các chữ cái để tạo chiều sâu 3D giống mẫu */
+        .welcome-letter:not(:first-child) {
+            margin-left: -0.055em;
+        }
+
+        .welcome-letter:nth-child(1) { z-index: 1; }
+        .welcome-letter:nth-child(2) { z-index: 2; }
+        .welcome-letter:nth-child(3) { z-index: 3; }
+        .welcome-letter:nth-child(4) { z-index: 4; transform: translateY(-2px); }
+        .welcome-letter:nth-child(5) { z-index: 5; transform: translateY(1px); }
+        .welcome-letter:nth-child(6) { z-index: 6; }
+        .welcome-letter:nth-child(7) { z-index: 7; }
+
+        .welcome-3d-wrapper:hover .welcome-letter {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Hiệu ứng bóng mờ cho sóng trắng phía trên và dưới */
+        .wave-top-shadow {
+            filter: drop-shadow(0px 10px 18px rgba(0, 0, 0, 0.75));
+        }
+        .wave-bottom-shadow {
+            filter: drop-shadow(0px -10px 20px rgba(0, 0, 0, 0.85));
+        }
+
+        /* Hiệu ứng kính mờ tinh tế */
+        .glass-dark {
+            background: rgba(10, 16, 24, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #05080d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-slate-900 selection:text-white">
+
+    <!-- Thanh điều hướng tinh gọn nằm nổi trên phần sóng trắng trên cùng -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo ReFunk Auto -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black tracking-tighter text-lg shadow-md group-hover:scale-105 transition-transform">
+                        RF
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-slate-950 tracking-tight text-base sm:text-lg leading-none" id="nav-brand-text">ReFunk Auto</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 mt-0.5" id="nav-brand-sub">Garage & Custom</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-800" id="nav-links">
+                    <a href="#about" class="hover:text-black transition-colors">Về ReFunk</a>
+                    <a href="#services" class="hover:text-black transition-colors">Dịch Vụ</a>
+                    <a href="#team" class="hover:text-black transition-colors">Đội Ngũ</a>
+                    <a href="#projects" class="hover:text-black transition-colors">Dự Án</a>
+                </nav>
+
+                <!-- Nút hành động -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openBookingModal()" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-slate-950 text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition-all shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        <span>Đặt Lịch Sửa</span>
+                    </button>
+                    <!-- Nút Mobile Menu -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors" aria-label="Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200 px-6 py-4 space-y-3 shadow-xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-800">Về ReFunk Auto</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-800">Dịch Vụ Kỹ Thuật</a>
+            <a href="#team" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-800">Đội Ngũ Chuyên Gia</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block py-2 text-sm font-semibold text-slate-800">Dự Án Phục Chế</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION: Tái hiện thẩm mỹ nền đen sâu, sóng trắng trên/dưới & WELCOME 3D -->
+    <!-- ===================================================================== -->
+    <section class="relative w-full min-h-[88vh] sm:min-h-[94vh] hero-obsidian-bg flex flex-col justify-between overflow-hidden pt-14 sm:pt-16">
+        
+        <!-- Sóng trắng hữu cơ phía trên (Top Organic White Wave) -->
+        <div class="relative w-full z-10 -mt-14 sm:-mt-16 pointer-events-none">
+            <svg viewBox="0 0 1440 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-36 sm:h-52 md:h-64 preserve-3d wave-top-shadow" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="topWaveGrad" x1="720" y1="0" x2="720" y2="260" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="82%" stop-color="#f8fafc"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,0 L1440,0 L1440,145 C1240,85 1020,115 740,185 C460,255 210,235 0,165 Z" fill="url(#topWaveGrad)"/>
+            </svg>
+        </div>
+
+        <!-- Nội dung trung tâm: Chữ WELCOME 3D Kim Loại + Đoạn giới thiệu ReFunk Auto -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center my-auto py-8 sm:py-12">
+            <!-- Nhãn phụ nhỏ phía trên -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/5 text-slate-300 text-xs font-medium tracking-widest uppercase mb-5 sm:mb-7 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                <span>ReFunk Auto • Performance & Restoration</span>
+            </div>
+
+            <!-- Chữ WELCOME 3D ánh kim loại xếp lớp -->
+            <div class="my-2 sm:my-4">
+                <h1 class="welcome-3d-wrapper text-5xl sm:text-7xl md:text-8xl lg:text-[9.5rem] tracking-tight" aria-label="WELCOME">
+                    <span class="welcome-letter">W</span>
+                    <span class="welcome-letter">E</span>
+                    <span class="welcome-letter">L</span>
+                    <span class="welcome-letter">C</span>
+                    <span class="welcome-letter">O</span>
+                    <span class="welcome-letter">M</span>
+                    <span class="welcome-letter">E</span>
+                </h1>
+            </div>
+
+            <!-- Đoạn mô tả ngắn gọn căn lệch phải/giữa tinh tế như thiết kế gốc -->
+            <div class="max-w-md sm:max-w-lg mx-auto md:ml-auto md:mr-16 mt-4 sm:mt-6 text-center md:text-left">
+                <p class="text-slate-300/90 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
+                    Chào mừng bạn đến với <strong class="text-white font-semibold">ReFunk Auto</strong> — đội ngũ kỹ sư đam mê cơ khí, chuyên chẩn đoán chuyên sâu, đại tu động cơ, phục chế xe cổ và nâng cấp hiệu năng theo tiêu chuẩn phòng lab hiện đại.
+                </p>
+                <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <a href="#about" class="px-5 py-2.5 rounded-full bg-white text-slate-950 text-xs sm:text-sm font-bold hover:bg-slate-200 transition-all shadow-lg shadow-white/10">
+                        Khám Phá Đội Ngũ
+                    </a>
+                    <button onclick="openBookingModal()" class="px-5 py-2.5 rounded-full border border-white/25 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-all">
+                        Tư Vấn Kỹ Thuật
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sóng trắng hữu cơ phía dưới nối liền sang phần nền trắng bên dưới -->
+        <div class="relative w-full z-10 -mb-1 pointer-events-none">
+            <svg viewBox="0 0 1440 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-32 sm:h-48 md:h-56 wave-bottom-shadow" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="bottomWaveGrad" x1="720" y1="0" x2="720" y2="240" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#e2e8f0"/>
+                        <stop offset="18%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#ffffff"/>
+                    </linearGradient>
+                </defs>
+                <path d="M0,210 C320,195 620,145 920,75 C1150,20 1320,35 1440,85 L1440,240 L0,240 Z" fill="url(#bottomWaveGrad)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN PHỤ NỀN TRẮNG: Giới thiệu Team Sửa Chữa Ô Tô ReFunk Auto          -->
+    <!-- ===================================================================== -->
+    <section id="about" class="relative bg-white py-14 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                
+                <!-- Cột trái: Câu chuyện & Giá trị cốt lõi của ReFunk Auto -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                        <span>Câu Chuyện ReFunk Auto</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.15]">
+                        Đánh Thức Mọi Cỗ Máy Bằng Sự Chính Xác Tuyệt Đối.
+                    </h2>
+                    
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Được thành lập bởi những kỹ thuật viên từng làm việc tại các xưởng đua và trung tâm bảo dưỡng chính hãng, <strong class="text-slate-900">ReFunk Auto</strong> không chỉ sửa chữa sự cố — chúng tôi tái sinh cảm giác lái nguyên bản và tối ưu sức mạnh tiềm ẩn trên từng chiếc xe của bạn.
+                    </p>
+
+                    <!-- 3 Chỉ số nổi bật -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-950">12+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Năm Kinh Nghiệm</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-950">2.400+</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Xe Hoàn Thiện</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-slate-950">99.4%</div>
+                            <div class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Khách Hài Lòng</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <div class="flex items-center gap-2 text-sm font-semibold text-slate-800 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-slate-900"></i>
+                            <span>Bảo hành điện tử 24 tháng</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm font-semibold text-slate-800 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+                            <i data-lucide="cpu" class="w-4 h-4 text-slate-900"></i>
+                            <span>Chẩn đoán OBD-II & Dyno</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thẻ trực quan xưởng ReFunk Auto & Quy trình minh bạch -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl bg-slate-950 p-6 sm:p-8 text-white shadow-2xl overflow-hidden">
+                        <!-- Hiệu ứng ánh sáng nền đồng bộ với Hero -->
+                        <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-slate-400/10 blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 flex items-center justify-between pb-6 border-b border-white/10">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Tiêu Chuẩn Xưởng Dịch Vụ</span>
+                                <h3 class="text-xl font-bold text-white mt-1">ReFunk Workshop Live</h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold border border-emerald-500/20">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                Đang Hoạt Động
+                            </span>
+                        </div>
+
+                        <!-- Danh sách quy trình 4 bước minh bạch -->
+                        <div class="relative z-10 mt-6 space-y-4">
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-white text-slate-950 font-black flex items-center justify-center shrink-0 text-sm">01</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-white">Quét Lỗi & Nội Soi Đa Điểm</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Kiểm tra 48 hạng mục cơ khí và hệ thống điện tử bằng thiết bị chuyên hãng.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-white/15 text-white font-black flex items-center justify-center shrink-0 text-sm">02</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-white">Báo Giá Minh Bạch Từng Chi Tiết</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Gửi hình ảnh/video thực tế tình trạng phụ tùng trước khi tiến hành tháo lắp.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-white/15 text-white font-black flex items-center justify-center shrink-0 text-sm">03</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-white">Thi Công & Cân Chỉnh Lực Siết</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Tuân thủ nghiêm ngặt thông số mô-men xoắn tiêu chuẩn của nhà sản xuất.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                                <div class="w-9 h-9 rounded-xl bg-white/15 text-white font-black flex items-center justify-center shrink-0 text-sm">04</div>
+                                <div>
+                                    <h4 class="font-bold text-sm sm:text-base text-white">Chạy Thử & Bàn Giao Sạch Sẽ</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Kiểm thử vận hành thực tế và vệ sinh khoang máy miễn phí trước khi giao xe.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DỊCH VỤ CHUYÊN SÂU: Tương tác chọn tab dịch vụ                        -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Giải Pháp Toàn Diện</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2">
+                        Dịch Vụ Kỹ Thuật ReFunk Auto
+                    </h2>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base max-w-md">
+                    Từ bảo dưỡng định kỳ đến tinh chỉnh hiệu suất cao, mỗi hạng mục đều được thực hiện bởi kỹ sư chuyên trách.
+                </p>
+            </div>
+
+            <!-- Lưới 4 thẻ dịch vụ tương tác -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="gauge" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Đại Tu & Tinh Chỉnh Động Cơ</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Phục hồi công suất nguyên bản, cân chỉnh cam, remap ECU an toàn và nâng cấp hệ thống nạp/xả hiệu suất cao.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Engine & Tuning</span>
+                        <button onclick="openBookingModal('Đại Tu & Tinh Chỉnh Động Cơ')" class="text-sm font-bold text-slate-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Đặt lịch <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Chẩn Đoán Điện & Hộp Số</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Xử lý triệt để các pan bệnh điện tử phức tạp, đại tu hộp số tự động ly hợp kép và hệ thống treo khí nén.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Diagnostics</span>
+                        <button onclick="openBookingModal('Chẩn Đoán Điện & Hộp Số')" class="text-sm font-bold text-slate-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Đặt lịch <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Đồng Sơn & Phục Chế Thân Vỏ</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Gò nắn khung gầm chuẩn laser, sơn hấp phòng kín tiêu chuẩn châu Âu, phủ Ceramic và dán PPF bảo vệ sơn.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Body & Detailing</span>
+                        <button onclick="openBookingModal('Đồng Sơn & Phục Chế Thân Vỏ')" class="text-sm font-bold text-slate-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Đặt lịch <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-slate-950 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="sliders" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-950 mb-2">Nâng Cấp Gầm & Custom Build</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Nâng cấp phuộc Coilover, hệ thống phanh hiệu năng cao, mâm lốp thể thao và cá nhân hóa nội thất theo yêu cầu.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Custom Builds</span>
+                        <button onclick="openBookingModal('Nâng Cấp Gầm & Custom Build')" class="text-sm font-bold text-slate-950 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Đặt lịch <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ĐỘI NGŨ KỸ THUẬT VIÊN REFUNK AUTO                                     -->
+    <!-- ===================================================================== -->
+    <section id="team" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">Con Người Là Cốt Lõi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mt-2">
+                    Đội Ngũ Kỹ Sư ReFunk Auto
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">
+                    Những bàn tay lành nghề và tư duy kỹ thuật sắc bén đứng sau sự vận hành hoàn hảo của hàng nghìn chiếc xe.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Thành viên 1 -->
+                <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950 text-white flex items-center justify-center font-black text-xl tracking-tight shrink-0 shadow-md">
+                            MT
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-950">Trần Minh Tuấn</h3>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Trưởng Nhóm Kỹ Thuật • Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        14 năm kinh nghiệm chuyên sâu về động cơ xe Đức & Nhật hiệu suất cao. Chuyên gia xử lý các ca đại tu máy và tinh chỉnh ECU.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">Engine Master</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">ECU Remap</span>
+                    </div>
+                </div>
+
+                <!-- Thành viên 2 -->
+                <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-800 text-white flex items-center justify-center font-black text-xl tracking-tight shrink-0 shadow-md">
+                            HL
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-950">Lê Hoàng Long</h3>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Chuyên Gia Điện & Chẩn Đoán</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Phụ trách hệ thống điện thân xe, hộp số tự động và hệ thống hỗ trợ lái ADAS. Khả năng đọc sơ đồ mạch và bắt bệnh chính xác cao.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">Diagnostics</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">Transmission</span>
+                    </div>
+                </div>
+
+                <!-- Thành viên 3 -->
+                <div class="rounded-3xl border border-slate-200 p-6 bg-slate-50/60 hover:bg-white hover:shadow-xl transition-all">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center font-black text-xl tracking-tight shrink-0 shadow-md">
+                            ĐK
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-950">Phạm Đăng Khoa</h3>
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Trưởng Bộ Phận Phục Chế & Custom</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                        Nghệ nhân phục chế thân vỏ, phối màu sơn chuẩn xác và thiết kế các gói nâng cấp gầm, phanh, khí động học theo cá tính chủ xe.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">Restoration</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 text-slate-800 text-xs font-semibold">Chassis Setup</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DỰ ÁN TIÊU BIỂU (PROJECTS SHOWCASE)                                   -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-16 sm:py-24 bg-slate-950 text-white relative overflow-hidden">
+        <!-- Ánh sáng xanh thép nền tinh tế -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Hồ Sơ Kỹ Thuật</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+                        Dự Án Nổi Bật Gần Đây
+                    </h2>
+                </div>
+                <button onclick="openBookingModal()" class="self-start md:self-auto px-5 py-2.5 rounded-full bg-white text-slate-950 text-xs sm:text-sm font-bold hover:bg-slate-200 transition-colors">
+                    Nhận Tư Vấn Cho Xe Của Bạn
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Dự án 1 -->
+                <div class="rounded-3xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between hover:border-white/25 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-semibold">Đại Tu & Stage 2</span>
+                            <span>Thời gian: 10 ngày</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">BMW 330i G20 — Tối Ưu Hiệu Năng</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            Thay thế toàn bộ gioăng phớt chịu nhiệt, nâng cấp hệ thống làm mát, downpipe và tinh chỉnh phần mềm đạt 310 HP ổn định.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                        <span>Động cơ B48</span>
+                        <span class="text-emerald-400 font-semibold">Hoàn thành 100%</span>
+                    </div>
+                </div>
+
+                <!-- Dự án 2 -->
+                <div class="rounded-3xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between hover:border-white/25 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-semibold">Phục Chế Toàn Diện</span>
+                            <span>Thời gian: 28 ngày</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Mercedes-Benz E300 W212 — Tái Sinh</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            Đại tu máy M276, phục hồi hệ thống treo và sơn đổi màu Obsidian Black bóng sâu chuẩn phòng sơn hấp.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                        <span>Full Restoration</span>
+                        <span class="text-emerald-400 font-semibold">Hoàn thành 100%</span>
+                    </div>
+                </div>
+
+                <!-- Dự án 3 -->
+                <div class="rounded-3xl bg-white/5 border border-white/10 p-6 flex flex-col justify-between hover:border-white/25 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-white/10 text-white font-semibold">Gầm & Phanh</span>
+                            <span>Thời gian: 4 ngày</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Honda Civic RS — Street Track Setup</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                            Lắp đặt bộ phuộc Coilover 32 nấc chỉnh, heo phanh 4 piston và cân chỉnh góc đặt bánh xe bằng máy Hunter 3D.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                        <span>Suspension & Brake</span>
+                        <span class="text-emerald-400 font-semibold">Hoàn thành 100%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER & LIÊN HỆ NHANH                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white border-t border-slate-200 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-slate-950 text-white flex items-center justify-center font-black text-lg">RF</div>
+                        <span class="font-extrabold text-slate-950 text-xl tracking-tight">ReFunk Auto</span>
+                    </div>
+                    <p class="text-slate-500 text-sm mt-3 max-w-md">
+                        Số 88 Đường Số 12, Khu Công Nghệ Cao, TP. Thủ Đức, TP. Hồ Chí Minh • Mở cửa: 08:00 – 18:30 (Thứ 2 - Chủ Nhật)
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:0909888999" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-950 text-sm font-bold transition-colors flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>Hotline: 0909 888 999</span>
+                    </a>
+                    <button onclick="openBookingModal()" class="px-5 py-3 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white text-sm font-bold transition-colors flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Đặt Lịch Hẹn Ngay</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 ReFunk Auto Workshop. Bảo lưu mọi quyền.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#about" class="hover:text-slate-900">Về Chúng Tôi</a>
+                    <a href="#services" class="hover:text-slate-900">Bảng Dịch Vụ</a>
+                    <a href="#team" class="hover:text-slate-900">Kỹ Thuật Viên</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL ĐẶT LỊCH SỬA CHỮA / TƯ VẤN (Thay thế hoàn toàn alert())          -->
+    <!-- ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors" aria-label="Đóng">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="booking-form-container">
+                <span class="text-xs font-bold uppercase tracking-widest text-slate-500">ReFunk Auto Care</span>
+                <h3 class="text-2xl font-extrabold text-slate-950 mt-1">Đặt Lịch Kiểm Tra & Sửa Chữa</h3>
+                <p class="text-sm text-slate-600 mt-1">Kỹ thuật viên trưởng sẽ liên hệ xác nhận khoang dịch vụ trong 15 phút.</p>
+
+                <form onsubmit="handleBookingSubmit(event)" class="mt-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Họ và tên của bạn *</label>
+                        <input type="text" required placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-950">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Số điện thoại *</label>
+                            <input type="tel" required placeholder="09xx xxx xxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-950">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Dòng xe / Đời xe *</label>
+                            <input type="text" required placeholder="VD: Mazda 3 2022 / BMW 320i" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-950">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Hạng mục quan tâm</label>
+                        <select id="service-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-slate-950">
+                            <option value="Kiểm tra tổng quát & Chẩn đoán lỗi">Kiểm tra tổng quát & Chẩn đoán lỗi</option>
+                            <option value="Đại Tu & Tinh Chỉnh Động Cơ">Đại Tu & Tinh Chỉnh Động Cơ</option>
+                            <option value="Chẩn Đoán Điện & Hộp Số">Chẩn Đoán Điện & Hộp Số</option>
+                            <option value="Đồng Sơn & Phục Chế Thân Vỏ">Đồng Sơn & Phục Chế Thân Vỏ</option>
+                            <option value="Nâng Cấp Gầm & Custom Build">Nâng Cấp Gầm & Custom Build</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Mô tả tình trạng xe (tùy chọn)</label>
+                        <textarea rows="2" placeholder="Xe có tiếng kêu lạ, báo đèn check engine hoặc nhu cầu nâng cấp..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-950"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-lg">
+                        Xác Nhận Đặt Lịch Hẹn
+                    </button>
+                </form>
+            </div>
+
+            <!-- Thông báo xác nhận thành công -->
+            <div id="booking-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-950">Đã Tiếp Nhận Lịch Hẹn!</h3>
+                <p class="text-sm text-slate-600 max-w-sm mx-auto">
+                    Cảm ơn bạn đã tin tưởng <strong class="text-slate-950">ReFunk Auto</strong>. Cố vấn kỹ thuật của chúng tôi sẽ gọi điện xác nhận khung giờ tiếp nhận xe ngay bây giờ.
+                </p>
+                <button onclick="closeBookingModal()" class="px-6 py-2.5 rounded-full bg-slate-950 text-white text-sm font-bold hover:bg-slate-800 transition-colors">
+                    Hoàn Tất
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Khởi tạo icons
+        lucide.createIcons();
+
+        // Đổi nền thanh điều hướng khi cuộn trang
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-slate-200/70');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-slate-200/70');
+            }
+        });
+
+        // Bật/tắt menu di động
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Mở Modal Đặt Lịch
+        function openBookingModal(selectedService = '') {
+            const modal = document.getElementById('booking-modal');
+            const formContainer = document.getElementById('booking-form-container');
+            const successBox = document.getElementById('booking-success');
+            const serviceSelect = document.getElementById('service-select');
+
+            formContainer.classList.remove('hidden');
+            successBox.classList.add('hidden');
+
+            if (selectedService) {
+                serviceSelect.value = selectedService;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Đóng Modal Đặt Lịch
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Xử lý gửi form đặt lịch
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            document.getElementById('booking-form-container').classList.add('hidden');
+            document.getElementById('booking-success').classList.remove('hidden');
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
